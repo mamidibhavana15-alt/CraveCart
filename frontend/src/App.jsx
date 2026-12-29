@@ -18,6 +18,14 @@ const money = (n) => `₹${Number(n).toFixed(0)}`;
 
 const DEFAULT_IMAGE = "/images/food-placeholder.jpg";
 
+const resolveImage = (path) => {
+  if (!path) return DEFAULT_IMAGE;
+  // Remove leading "public/" or "/public/" if your backend saved it that way
+  const clean = path.replace(/^\/?public\//, "/");
+  // Ensure it starts with a leading slash "/"
+  return clean.startsWith("/") ? clean : `/${clean}`;
+};
+
 const blank = {
   name: "",
   category: "",
